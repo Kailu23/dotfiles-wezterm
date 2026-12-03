@@ -15,6 +15,7 @@ function M.apply(config)
     --     "Hack Nerd Font Mono",
     --     "Segoe UI Emoji",
     -- })
+    config.front_end = "WebGpu"
 
     config.allow_square_glyphs_to_overflow_width = "WhenFollowedBySpace"
 
