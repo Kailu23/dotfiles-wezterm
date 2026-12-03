@@ -6,7 +6,6 @@ local events = require("events")
 local linux = require("platform.linux")
 local windows = require("platform.windows")
 
-
 local config = wezterm.config_builder() ---@type Config
 
 local target = wezterm.target_triple

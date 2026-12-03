@@ -11,10 +11,6 @@ function M.apply(config)
 
     config.font_size = 14.0
 
-    -- config.font = wezterm.font_with_fallback({
-    --     "Hack Nerd Font Mono",
-    --     "Segoe UI Emoji",
-    -- })
     config.front_end = "WebGpu"
 
     config.allow_square_glyphs_to_overflow_width = "WhenFollowedBySpace"
