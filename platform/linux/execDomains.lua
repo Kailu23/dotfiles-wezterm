@@ -1,14 +1,7 @@
 local M = {}
 
-local defaultProgram = { "zsh", "--login", "-i" }
---- Config is passed from wezterm.lua
----@param config Config
-function M.apply(config)
-    config.default_prog = defaultProgram
-    config.enable_wayland = true
-    config.window_decorations = "NONE"
-
-    local wezterm = require("wezterm")
+local wezterm = require("wezterm")
+function M.apply(config, defaultProgram)
     config.exec_domains = {
         wezterm.exec_domain("scoped", function(cmd)
             if not cmd.args or #cmd.args ~= #defaultProgram then
@@ -37,14 +30,14 @@ function M.apply(config)
                 "--unit=" .. ident,
                 "--property=MemoryHigh=8G",
             }
-            for _, arg in ipairs(cmd.args or { os.getenv('SHELL')}) do
+            for _, arg in ipairs(cmd.args or { os.getenv("SHELL") }) do
                 table.insert(wrapped, arg)
             end
             cmd.args = wrapped
             return cmd
         end),
     }
-    config.default_domain = 'scoped'
+    config.default_domain = "scoped"
 end
 
 return M
