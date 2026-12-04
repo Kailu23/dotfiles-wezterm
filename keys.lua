@@ -103,6 +103,7 @@ function M.apply(config)
             mods = "LEADER|CTRL",
             action = act.EmitEvent("restore-workspaces"),
         },
+        { key = "n", mods = "LEADER|CTRL", action = act.SpawnCommandInNewWindow },
     }
 
     for i = 1, 9 do
