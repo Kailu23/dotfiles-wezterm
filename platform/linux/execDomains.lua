@@ -1,6 +1,10 @@
 local M = {}
 
 local wezterm = require("wezterm")
+---@param config Config Config object used to define the whole configuration
+---@param defaultProgram table defaultProgram is passed from linux/init.lua
+---This function sets up exec_domains to protect the whole process from OOM
+---killer by setting up a systemd-run per pane
 function M.apply(config, defaultProgram)
     config.exec_domains = {
         wezterm.exec_domain("scoped", function(cmd)

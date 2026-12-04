@@ -1,8 +1,12 @@
 require("utils")
 local M = {}
 
---- Config is passed from wezterm.lua
----@param config Config
+---@param config Config Config object used to define the whole configuration
+---This file sets up tmux-like keymaps like splitting vertically or horizontally.
+---Most of the keybinds here are like that of tmux so there is almost no learning
+---curve but some are specific to my needs. One example is restore-workspaces
+---because the WezTerm plugins like tmux-resurrect didn't meet my requirements
+---though that may change in the future.
 function M.apply(config)
     local wezterm = require("wezterm") ---@type Wezterm
     local act = wezterm.action

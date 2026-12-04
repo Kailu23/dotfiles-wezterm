@@ -1,7 +1,8 @@
 local M = {}
 
---- Config is passed from wezterm.lua
----@param config Config
+---@param config Config Config object used to define the whole configuration
+---This file applies the common shared settings which are overriden by platform
+---specific files
 function M.apply(config)
     local wezterm = require("wezterm") ---@type Wezterm
 
