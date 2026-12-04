@@ -40,7 +40,7 @@ function M.apply(config)
         local status = ""
 
         if window:active_key_table() then
-            status = window:active_key_table()
+            status = window:active_key_table() or ""
         end
         if window:leader_is_active() then
             status = "PREFIX "
