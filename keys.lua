@@ -31,6 +31,7 @@ function M.apply(config)
         { key = "&", mods = "LEADER|SHIFT", action = act.CloseCurrentTab({ confirm = true }) },
         { key = "z", mods = "LEADER", action = act.TogglePaneZoomState },
         { key = "s", mods = "LEADER", action = act.RotatePanes("Clockwise") },
+        { key = "s", mods = "LEADER|SHIFT", action = act.RotatePanes("CounterClockwise") },
         {
             key = "r",
             mods = "LEADER",
