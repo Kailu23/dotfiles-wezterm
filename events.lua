@@ -16,6 +16,11 @@ local function Spawn(ws, directory)
     })
     secondTab:set_title("git")
 
+    local thirdTab, thirdPane = window:spawn_tab({
+        cwd = directory,
+    })
+    thirdTab:set_title("cli")
+
     firstTab:activate()
 end
 
@@ -33,6 +38,8 @@ local function SetupHome(window)
     local gitTab = muxWindow:spawn_tab({ cwd = directory })
     gitTab:set_title("git")
 
+    local cliTab = muxWindow:spawn_tab({ cwd = directory })
+    cliTab:set_title("cli")
     tabs[1]:activate()
 end
 wezterm.on("restore-workspaces", function(window, pane)

@@ -95,10 +95,10 @@ function M.apply(config)
 
                 local tab = window:mux_window():active_tab()
                 tab:set_title("nvim")
-                local ssh_tab = window:mux_window():spawn_tab({ cwd = cwd })
-                ssh_tab:set_title("ssh")
                 local git_tab = window:mux_window():spawn_tab({ cwd = cwd })
                 git_tab:set_title("git")
+                local cli_tab = window:mux_window():spawn_tab({ cwd = cwd })
+                cli_tab:set_title("cli")
 
                 tab:activate()
             end),
