@@ -1,4 +1,5 @@
 local wezterm = require("wezterm") ---@type Wezterm
+local ssh_domains = require("ssh_domains")
 local mux = wezterm.mux
 local settings = require("settings")
 local keys = require("keys")
@@ -12,6 +13,7 @@ local target = wezterm.target_triple
 
 settings.apply(config)
 keys.apply(config)
+ssh_domains.apply(config)
 
 if target:find("linux") then
     linux.apply(config)
